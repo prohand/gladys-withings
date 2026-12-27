@@ -3,12 +3,14 @@
 // `YYYY-MM-DD` in the account's own timezone for the daily activity.
 // -----------------------------------------------------------------------------
 
+import { dateFormatter } from '../dateFormatter.js';
+
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** `YYYY-MM-DD` of an instant in a timezone (UTC when it is unknown). */
 export function ymd(ms, timeZone) {
   const format = (zone) =>
-    new Intl.DateTimeFormat('en-CA', {
+    dateFormatter('en-CA', {
       timeZone: zone,
       year: 'numeric',
       month: '2-digit',
